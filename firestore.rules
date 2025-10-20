@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Lucky Draw state document
+    match /lucky-draw/{document=**} {
+      // Allow read access to all (display and control screens need to read state)
+      allow read: if true;
+
+      // Allow write access to all (control screen needs to update state)
+      // Note: In production, you may want to add authentication
+      allow write: if true;
+    }
+
+    // Deny access to all other documents by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
